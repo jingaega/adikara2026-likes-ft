@@ -1,6 +1,17 @@
 # ADIKARA 2026 — Tweet Likes Prediction
 
-Model checkpoint archive for Team Suwandi’s ADIKARA 2026 data mining entry. The models predict tweet likes using domain-adapted IndoBERTweet, with text-only and neighboring-tweet variants tuned across five folds. [Release v1.0](../../releases/tag/v1.0) contains the weights and per-fold target scaling parameters. The evaluation metric was RMSLE.
+Model checkpoint archive for Team Suwandi’s ADIKARA 2026 data mining entry. The models predict tweet likes using domain-adapted IndoBERTweet, with text-only and neighboring-tweet variants tuned across five folds. [Release v1.0](https://github.com/jingaega/adikara2026-likes-ft/releases/tag/v1.0) contains the weights and per-fold target scaling parameters. The evaluation metric was RMSLE.
+
+## Release assets
+
+| Files | Count | Purpose |
+| --- | ---: | --- |
+| `<tag>_f<fold>.safetensors` | 30 | Fine-tuned weights for six variants and five folds |
+| `<tag>_f<fold>.txt` | 30 | Matching target scaling parameters, `mu` and `sd` |
+| `mlm_ibt_model.safetensors` | 1 | Domain-adapted masked-language-model weights used before fine-tuning |
+| `mlm_ibt_config.json`, `mlm_ibt_tokenizer.json`, `mlm_ibt_tokenizer_config.json` | 3 | Configuration and tokenizer assets for the domain-adapted model |
+
+For a single fine-tuned fold, select the checkpoint and scaling file with the same tag and fold number. Use the model definition and tokenizer setup from the competition code to load the weights. Contact the team before redistributing or reusing the fine-tuned weights.
 
 ## Dokumentasi Bahasa Indonesia
 
@@ -30,4 +41,4 @@ https://github.com/jingaega/adikara2026-likes-ft/releases/download/v1.0/<tag>_f<
 
 Loader (`load_ckpt` di `src/finetune.py` pada notebook) memuat bobot fp16 ke model dan membaca `mu`/`sd` dari file `.txt`.
 
-Repositori ini hanya berisi bobot model, tidak ada data kompetisi.
+Rilis berisi bobot model, konfigurasi tokenizer, dan parameter skala target. Data kompetisi tidak disertakan.
