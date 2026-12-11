@@ -1,4 +1,8 @@
-# adikara2026-likes-ft
+# ADIKARA 2026 — Tweet Likes Prediction
+
+Model checkpoint archive for Team Suwandi’s ADIKARA 2026 data mining entry. The models predict tweet likes using domain-adapted IndoBERTweet, with text-only and neighboring-tweet variants tuned across five folds. [Release v1.0](../../releases/tag/v1.0) contains the weights and per-fold target scaling parameters. The evaluation metric was RMSLE.
+
+## Dokumentasi Bahasa Indonesia
 
 Checkpoint fine-tune untuk notebook ADIKARA 2026 Data Mining (prediksi jumlah likes tweet), tim Suwandi.
 
